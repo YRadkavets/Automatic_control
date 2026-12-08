@@ -12,7 +12,7 @@ load('GyroBias.mat');
 fSamplingPeriod			= 0.005; % note: 0.005 is the fastest sampling time with the default mpu5060 library settings
 
 % load the PID values
-kP = -46.5603;
-kI = -260.2962;
-kD = -0.0969;
+kP = -83.94;
+kI = -469.24;
+kD = -0.17;
 

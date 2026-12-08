@@ -3,15 +3,17 @@ clear all;
 clc;
 
 
-LabB_Solutions
+
 
 
 % load the PID
-kP = -46.6;
-kI = -260;
-kD = -0.1;
+kP = -83.94;
+kI = -469.24;
+kD = -0.17;
 
-
+load M.mat
+load ABCD.mat
+load L.mat
 % 
 % M1 = 1.0e+03 * [
 %    -0.4358   -0.0072    0.0091

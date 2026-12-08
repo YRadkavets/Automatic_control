@@ -2,19 +2,33 @@ close all;
 clear all;
 clc;
 
-LabB_Solutions
+%LabB_Solutions
 
 % % Do not modify these variables
-% iNumberOfEncoderSteps	= 720;
-% fGyroConversionFactor	= -1/131;
-% fWheelRadius			= 0.0216; % [m]
-% load('GyroBias.mat');
-% 
-% 
+iNumberOfEncoderSteps	= 720;
+fGyroConversionFactor	= 250/32768;
+fWheelRadius			= 0.0216; % [m]
+load('GyroBias.mat');
+fSamplingPeriod = 0.005;
+
+% load the PID
+kP = -83.94;
+kI = -469.24;
+kD = -0.17;
+
+
+load abcdd.mat
+load Md.mat
+load ldkd.mat
+
+afPoles_d=[exp(-3*fSamplingPeriod),exp((0)*fSamplingPeriod),exp(-5.657*fSamplingPeriod),exp(-475.1*fSamplingPeriod)];
+
+
+Kd=place(Ad, Bd, afPoles_d)
 % 
 % % select the sampling time
 % fSamplingPeriod = 0.005;
-% 
+
 % 
 % Ld = [
 % 	0.0723    0.0028
